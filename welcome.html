@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="om.css">
+    <link rel="stylesheet" href="https://pyscript.net/releases/205.7.3/core.css"/>
+    <script type="module" src="https://pyscript.net/releases/2025.7.3/core.css.js"></script>
+    <title>heath and fittness</title>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-house-pulse"></i>
+            healthfit
+        </div>
+        <nav>
+            <a href="#home"><i class="fa-solid fa-house"></i>Home</a>
+            <a href="#health"><i class="fa-solid fa-heart"></i>Health</a>
+            <a href="#fitness"><i class="fa-solid fa-person-running"></i>Fitness</a>
+            <a href="#about"><i class="fa-solid fa-circle-info"></i>About</a>
+        </nav>
+    </header>
+    <main class="main-container" id="home">
+        <section class="hero">
+            <h1>heath&<br>
+            <span>fitness</span></h1>
+            <h2>live Healthly,stay fit</h2>
+            <p>
+                take care of your body and mind.treck your health,improve your fintness and build healthy habits with Healthfit
+            </p>
+            <div class="hero-button">
+                <a href="#health" class="btn explore">Explore</a>
+                <a href="#about" class="btn contact">Contact</a>
+            </div>
+        </section>
+        <section class="grid-container">
+            <div class="box box-1">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h2>Health care</h2>
+                <p>monitor your health and stay active</p>
+            </div>
+            <div class="box box-2">
+                <i class="fa-solid fa-dumbbell"></i>
+                <h2>Fitness</h2>
+                <p>Build your daily workout routine.</p>
+            </div>
+            <div class="box box-3">
+                <i class="fa-solid fa-person-walking"></i>
+                <h2>Daily Activity</h2>
+                <p>stay moving every day</p>
+            </div>
+            <div class="box box-4">
+                <i class="fa-solid fa-calculator"></i>
+                <h2>BMI Calculator</h2>
+                <form method="post">
+                    <input type="number" name="w" placeholder="weight(kg)" required>
+                    <input type="number" name="h" placeholder="Height(cm)" required>
+                    <button type="submit">Calculate BMI</button>
+                </form>
+            </div>
+            <div class="box box-5">
+                <i class="fa-solid fa apple-whole"></i>
+                <h2>Healthy Diet</h2>
+                <p>Eat healthy and live better</p>
+            </div>
+        </section>
+    </main>
+    <footer id="about">
+        <p>@ 2026 HealthFit | Health & Fitness Management</p>
+    </footer>
+</body>
+</html>

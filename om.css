@@ -1,0 +1,263 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+.navbar {
+    max-width: 1450px;
+    margin: auto;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #050505;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo i {
+    color: #00e5a8;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 35px;
+}
+
+.navbar nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #00e5a8;
+}
+
+.navbar nav i {
+    margin-right: 5px;
+}
+.main-container {
+    max-width: 1450px;
+    margin: auto;
+    min-height: 80vh;
+    padding: 45px 5%;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 5vw, 70px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        90deg, #39ff14, #00e5a8, #00c8ff
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    color: #00e5a8;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: #bdbdbd;
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 25px;
+}
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.explore {
+    background: #00e5a8;
+    color: #101010;
+}
+
+.contact {
+    border: 1px solid #00e5a8;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+.grid-container {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 160px);
+
+    grid-template-areas:
+        "box-1 box-1 box-2 box-3"
+        "box-1 box-1 box-4 box-3"
+        "box-5 box-5 box-4 box-3";
+
+    gap: 12px;
+}
+.box {
+    border-radius: 20px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+}
+
+.box i {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.box h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.box p {
+    color: #eeeeee;
+    line-height: 1.5;
+    font-size: 14px;
+}
+.box-1 {
+    grid-area: box-1;
+    background: linear-gradient(135deg,
+    #087f70, #064d52);
+}
+
+.box-2 {
+    grid-area: box-2;
+    background: linear-gradient(135deg,
+    #245cbd, #172f6b);
+}
+
+.box-3 {
+    grid-area: box-3;
+    background: linear-gradient(135deg,
+    #087b88, #123c55);
+}
+
+.box-4 {
+    grid-area: box-4;
+    background: linear-gradient(135deg,
+    #6241a5, #34245e);
+}
+
+.box-5 {
+    grid-area: box-5;
+    background: linear-gradient(135deg,
+    #267c4c, #174c35);
+}
+
+.box-4 form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.box-4 input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+}
+
+.box-4 button {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #00e5a8;
+    color: #101010;
+    font-weight: bold;
+    cursor: pointer;
+}
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+}
+@media (max-width: 950px) {
+
+    .main-container {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-container {
+        grid-template-rows: repeat(3, 150px);
+    }
+}
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar nav a {
+        font-size: 13px;
+    }
+
+    .main-container {
+        padding: 25px 15px;
+    }
+
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas:
+            "box-1 box-1"
+            "box-2 box-3"
+            "box-4 box-4"
+            "box-5 box-5";
+    }
+
+    .box {
+        min-height: 160px;
+    }
+}
