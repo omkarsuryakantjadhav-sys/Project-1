@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>heath and fittness</title>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            healthfit
+        </div>
+        <nav>
+            <a href="../welcome.html"><i class="fa-solid fa-house"></i>Home</a>
+            <a href="./health.html"><i class="fa-solid fa-heart"></i>Health</a>
+            <a href="#fitness"><i class="fa-solid fa-person-running"></i>Fitness</a>
+            <a href="#about"><i class="fa-solid fa-circle-info"></i>About</a>
+        </nav>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+            <i class="fa-solid fa-sun" aria-hidden="true"></i>
+            <span>Light mode</span>
+        </button>
+    </header>
+    <main class="main-container" id="home">
+        <section class="hero">
+            <h1>heath is<br>
+            <span>wealth</span></h1>
+            <h2>live Healthly,stay fit</h2>
+        <div class="tabs">
+            <button type="button" id="underBtn" data-panel="underPanel"><b>Underweight</b></button>
+            <button type="button" id="healthyBtn" data-panel="healthyPanel"><b>Healthy weight</b></button>
+            <button type="button" id="overBtn" data-panel="overPanel"><b>
+            Overweight</b>
+        </button>
+        <button type="button" id="obeseBtn" data-panel="obesePanel"><b>
+            Obesity</b>
+        </button>
+        </div>
+        </section>
+        <div id="underPanel" class="panel" hidden>
+            <h2>underweight</h2><br>
+            <p>Adult BMI range: below 18.5</p><br>
+            <h3>health considerations</h3>
+            <ul>
+                <li>Nutritional deficiencies</li>
+                <li>Low energy</li>
+                <li>bone health concerns</li>
+            </ul><br>
+            <h3>Nutrient</h3><br>
+            <dl>
+                <dt><b>1. Proteins</b></dt>
+                <dd>Eggs,Chicken,fish,paneer,tofu,beans,milk,yogurt,ETC</dd>
+                <dt><b>2. Carbohydrates</b></dt>
+                <dd>rice,roti,Quinoa,whole-grains,bread and potatoes</dd>
+                <dt><b>3. Healthy Fat</b></dt>
+                <dd>Alomonds,walnuts,peanuts,flax or chia seeds,avocados</dd>
+            </dl>
+        </div>
+        <div id="healthyPanel" class="panel" hidden>
+            <h2>Healthy weight</h2><br>
+            <p>Adult BMI range: 18.5 to 24.9</p><br>
+            <h3>Important points</h3>
+            <ol>
+                <li>Maintain balanced nutrition</li>
+                <li>Get adequte sleep</li>
+                <li>stay physically active</li>
+            </ol><br>
+            <h3>healthy habits</h3>
+            <ol>
+                <li>Eat a variety of foods</li>
+                <li> Drink enough water</li>
+                <li>Have regular health checkups</li>
+            </ol><br>
+            <h3>Nutrient</h3>
+            <ul>
+                <li>vegetables</li>
+                <li>whole grains</li>
+                <li>Hydration your self</li>
+            </ul>
+        </div>
+        <div id="overPanel" class="panel" hidden>
+            <h2>Overweight</h2><br>
+            <p>Adult BMI range: 25 to 29.9</p><br>
+            <h3>Health considerations</h3>
+            <ul>
+                <li>Blood pressure concerns</li>
+                <li>Type 2 diabetes risk</li>
+                <li>Cholesterol concerns</li>
+                <li>Possible joint strain</li>
+            </ul><br>
+            <h3>Healthy habits</h3>
+            <ul>
+                <li>Eat balanced meals</li>
+                <li>Stay physically active</li>
+                <li>Maintain regular sleep</li>
+                <li>Consult a healthcare professional</li>
+            </ul>
+        </div>
+        <div id="obesePanel" class="panel" hidden>
+            <h2>Obesity</h2><br>
+            <p>Adult BMI range: 30 and above</p><br>
+            <h3>Health considerations</h3>
+            <ul>
+                <li>Type 2 diabetes</li>
+                <li>Heart disease</li>
+                <li>High blood pressure</li>
+                <li>Sleep-related health concerns</li>
+            </ul><br>
+            <h3>What helps</h3>
+            <ul>
+                <li>Consult a healthcare professional</li>
+                <li>Follow balanced nutrition</li>
+                <li>Build sustainable activity habits</li>
+                <li>Get regular health checkups</li>
+            </ul>
+        </div>
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+        const savedTheme = localStorage.getItem("health-theme");
+
+        function applyTheme(theme) {
+            const isLight = theme === "light";
+            document.body.classList.toggle("light-theme", isLight);
+            themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+            themeToggle.setAttribute("title", isLight ? "Switch to dark mode" : "Switch to light mode");
+            themeToggle.innerHTML = isLight
+                ? '<i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark mode</span>'
+                : '<i class="fa-solid fa-sun" aria-hidden="true"></i><span>Light mode</span>';
+        }
+
+        applyTheme(savedTheme || "dark");
+
+        themeToggle.addEventListener("click", () => {
+            const nextTheme = document.body.classList.contains("light-theme") ? "dark" : "light";
+            applyTheme(nextTheme);
+            localStorage.setItem("health-theme", nextTheme);
+        });
+
+        const categoryButtons = document.querySelectorAll(".tabs button");
+        const panels = document.querySelectorAll(".panel");
+
+        categoryButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                panels.forEach((panel) => {
+                    panel.hidden = true;
+                });
+                categoryButtons.forEach((item) => {
+                    item.classList.remove("active");
+                    item.setAttribute("aria-expanded", "false");
+                });
+
+                const panel = document.getElementById(button.dataset.panel);
+                panel.hidden = false;
+                button.classList.add("active");
+                button.setAttribute("aria-expanded", "true");
+            });
+        });
+    </script>
+</main>
+</body>
+</html>    

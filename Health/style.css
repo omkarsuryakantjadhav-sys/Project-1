@@ -1,0 +1,266 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.light-theme {
+    background: #f4f7f6;
+    color: #18343a;
+}
+.navbar {
+    max-width: 1450px;
+    margin: auto;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #050505;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo i {
+    color: #00e5a8;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 35px;
+}
+
+.navbar nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #00e5a8;
+}
+
+.navbar nav i {
+    margin-right: 5px;
+}
+
+body:not(.light-theme) .theme-toggle {
+    color: #101010;
+    background: #00e5a8;
+    border-color: #00e5a8;
+}
+
+body:not(.light-theme) .theme-toggle:hover {
+    color: #101010;
+    background: #39ff14;
+}
+
+body.light-theme .theme-toggle {
+    color: #ffffff;
+    background: #18343a;
+    border-color: #18343a;
+}
+
+body.light-theme .theme-toggle:hover {
+    color: #ffffff;
+    background: #287a74;
+}
+
+.theme-toggle {
+    min-width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-left: 24px;
+    padding: 0 14px;
+    border: 1px solid #00e5a8;
+    border-radius: 22px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle span {
+    color: inherit;
+}
+
+.theme-toggle:hover {
+    background: #00e5a8;
+    color: #101010;
+}
+
+body.light-theme .navbar {
+    background: #ffffff;
+    color: #18343a;
+}
+
+body.light-theme .navbar nav a {
+    color: #18343a;
+}
+
+body.light-theme .panel {
+    background: #ffffff;
+}
+.main-container {
+    max-width: 1450px;
+    margin: auto;
+    min-height: 80vh;
+    padding: 45px 5%;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 5vw, 70px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        90deg, #39ff14, #00e5a8, #00c8ff
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    color: #00e5a8;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: #bdbdbd;
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 25px;
+}
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+.btn {
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+button {
+    padding: 12px 22px;
+    border: 2px solid;
+    border-radius: 25px;
+    color: inherit;
+    background: transparent;
+    font-size: 16px;
+    cursor: pointer;
+}
+#underBtn{
+    border-color:#4a8fd6;
+}
+#healthyBtn{
+    border-color:#2f9e6f;
+}
+#overBtn{
+    border-color: #e0a21f;
+}
+#obeseBtn {
+    border-color: #d4543f;
+}
+#underBtn.active{
+    background:#4a8fd6;
+    color: black;
+}
+#healthyBtn.active{
+    background:#2f9e6f;
+    color:black;
+}
+#overBtn.active {
+    background: #e0a21f;
+    color: black;
+}
+#obeseBtn.active {
+    background: #d4543f;
+    color: black;
+}
+.panel {
+    font-size: 22px;
+    height: 100%;
+    max-width: 600px;
+    background: white;
+    color: #12343b;
+    padding: 22px;
+    border-radius: 14px;
+    margin-top: 15px;
+    animation: panelReveal 450ms ease-out;
+}
+#underPanel{
+    border-left: 7px solid #4a8fd6;
+}
+#healthyPanel{
+    border-left: 7px solid #2f9e6f;
+}
+#overPanel {
+    border-left: 7px solid #e0a21f;
+}
+#obesePanel {
+    border-left: 7px solid #d4543f;
+}
+[hidden] {
+    display: none !important;
+}
+@keyframes panelReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+@media (max-width: 700px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        gap: 18px;
+        overflow-x: auto;
+    }
+
+    .theme-toggle {
+        margin-left: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel {
+        animation: none;
+    }
+}
