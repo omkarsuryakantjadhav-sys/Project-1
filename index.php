@@ -14,10 +14,10 @@
             <form action="login.php" method="POST">
                 <h1>Sign In</h1>
                 <div class="social-icons">
-                    <a href="#" class="icon"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-google"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <span class="icon disabled" title="Instagram sign-in is not available yet" aria-label="Instagram sign-in is not available yet" aria-disabled="true"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+                    <a href="social-login.php?provider=facebook" class="icon" aria-label="Continue with Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="social-login.php?provider=google" class="icon" aria-label="Continue with Google"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
+                    <a href="social-login.php?provider=linkedin" class="icon" aria-label="Continue with LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
                 </div>
                 <span>or use your email password</span>
                 <input type="email" name="email" placeholder="Email" required>
@@ -32,10 +32,10 @@
             <form action="login.php" method="POST">
                 <h1>Create Account</h1>
                 <div class="social-icons">
-                    <a href="#" class="icon"><i class="fa-brands  fa-instagram"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-google"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <span class="icon disabled" title="Instagram sign-in is not available yet" aria-label="Instagram sign-in is not available yet" aria-disabled="true"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+                    <a href="social-login.php?provider=facebook" class="icon" aria-label="Continue with Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="social-login.php?provider=google" class="icon" aria-label="Continue with Google"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
+                    <a href="social-login.php?provider=linkedin" class="icon" aria-label="Continue with LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
                 </div>
                 <span>or use your email for registration</span>
                 <input type="text" name="name" placeholder="Name" required>

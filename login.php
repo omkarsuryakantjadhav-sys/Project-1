@@ -33,7 +33,7 @@ if (isset($_POST['register'])) {
     $stmt->bind_param("sss", $name, $email, $hash);
 
     if ($stmt->execute()) {
-        header(location:index.php);
+        header("Location: index.php");
         exit();
     } else {
         echo "<script>alert('Registration failed:')

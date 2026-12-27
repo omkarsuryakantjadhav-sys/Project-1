@@ -145,7 +145,8 @@ body {
     margin: 20px 0;
 }
 
-.social-icons a {
+.social-icons a,
+.social-icons .disabled {
     border: 1px solid #ccc;
     border-radius: 20%;
     display: inline-flex;
@@ -154,6 +155,11 @@ body {
     margin: 0 3px;
     width: 40px;
     height: 40px;
+}
+
+.social-icons .disabled {
+    color: #999;
+    cursor: not-allowed;
 }
 
 .toggle-container {

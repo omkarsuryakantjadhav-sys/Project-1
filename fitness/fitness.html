@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101714">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Fitness | HealthFit</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --page: #101714;
+            --surface: #19231f;
+            --surface-raised: #202d27;
+            --text: #f3f6f3;
+            --muted: #a7b3ab;
+            --accent: #a8f05a;
+            --line: rgba(243, 246, 243, 0.12);
+            --header-bg: rgba(16, 23, 20, 0.94);
+            --toggle-bg: #a8f05a;
+            --toggle-text: #101714;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+            background: var(--page);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+        body.light-theme {
+            color-scheme: light;
+            --page: #f4f7f6;
+            --surface: #ffffff;
+            --surface-raised: #e4ece8;
+            --text: black;
+            --muted: #60736e;
+            --accent: #087f61;
+            --line: rgba(24, 52, 58, 0.15);
+            --header-bg: rgba(255, 255, 255, 0.94);
+            --toggle-bg: #18343a;
+            --toggle-text: #ffffff;
+        }
+
+        a {
+            color: inherit;
+        }
+        #h{
+            color: var(--accent);
+        }
+
+        .site-header {
+            position: sticky;
+            z-index: 5;
+            top: 0;
+            display: flex;
+            min-height: 76px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 14px max(5vw, calc((100vw - 1200px) / 2));
+            border-bottom: 1px solid var(--line);
+            background: var(--header-bg);
+            backdrop-filter: blur(14px);
+        }
+
+        .brand {
+            color: var(--text);
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: clamp(14px, 3vw, 34px);
+        }
+
+        .navigation a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 160ms ease;
+        }
+
+        .navigation a:hover,
+        .navigation a:focus-visible,
+        .navigation a[aria-current="page"] {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 14px;
+            border: 1px solid var(--toggle-bg);
+            border-radius: 999px;
+            background: var(--toggle-bg);
+            color: var(--toggle-text);
+            font: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            transition: filter 160ms ease;
+        }
+
+        .theme-toggle:hover {
+            filter: brightness(1.12);
+        }
+
+        .wrap {
+            width: min(1120px, 90%);
+            margin-inline: auto;
+        }
+
+        .hero {
+            display: grid;
+            min-height: 540px;
+            grid-template-columns: 1fr 0.9fr;
+            align-items: center;
+            gap: clamp(32px, 7vw, 90px);
+            padding-block: 74px;
+        }
+
+        .eyebrow {
+            margin: 0 0 16px;
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            max-width: 600px;
+            margin-bottom: 20px;
+            font-size: clamp(3rem, 7vw, 5.6rem);
+            letter-spacing: -0.075em;
+            line-height: 0.98;
+        }
+
+        h1 span {
+            color: var(--accent);
+        }
+
+        .hero-copy > p:not(.eyebrow) {
+            max-width: 490px;
+            margin-bottom: 30px;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 22px;
+            border: 1px solid var(--accent);
+            border-radius: 999px;
+            background: var(--accent);
+            color: #172012;
+            font-size: 0.92rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform 160ms ease, background 160ms ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            background: #c1ff7f;
+        }
+
+        .hero-image {
+            position: relative;
+            min-height: 360px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            background:
+                linear-gradient(180deg, rgba(16, 23, 20, 0.04), rgba(16, 23, 20, 0.55)),
+                url("../image/Fitness.jpg") center 42% / cover,
+                var(--surface-raised);
+        }
+
+        .image-note {
+            position: absolute;
+            right: 18px;
+            bottom: 18px;
+            left: 18px;
+            padding: 15px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            background: rgba(16, 23, 20, 0.78);
+            backdrop-filter: blur(10px);
+        }
+
+        .image-note strong,
+        .image-note span {
+            display: block;
+        }
+
+        .image-note span {
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .section {
+            padding-block: 48px 78px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 0;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            letter-spacing: -0.05em;
+        }
+
+        .section-heading p {
+            max-width: 430px;
+            margin-bottom: 2px;
+            color: var(--muted);
+        }
+
+        .workout-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .workout-card {
+            display: flex;
+            min-height: 260px;
+            flex-direction: column;
+            padding: 24px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: var(--surface);
+        }
+
+        .card-label {
+            align-self: flex-start;
+            margin-bottom: 20px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(168, 240, 90, 0.12);
+            color: var(--accent);
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+
+        .workout-card h3 {
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+
+        .workout-card p {
+            margin-bottom: 20px;
+            color: var(--muted);
+        }
+
+        .workout-card details {
+            margin-top: auto;
+            border-top: 1px solid var(--line);
+            padding-top: 14px;
+        }
+
+        .workout-card summary {
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        .workout-card details p {
+            margin: 12px 0 0;
+            font-size: 0.9rem;
+        }
+
+        .bmi-card {
+            display: grid;
+            grid-template-columns: 1fr 0.85fr;
+            gap: 24px;
+            padding: clamp(22px, 4vw, 36px);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            background: var(--surface);
+        }
+
+        .bmi-form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .bmi-form label {
+            display: grid;
+            gap: 7px;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .bmi-form input {
+            width: 100%;
+            min-height: 48px;
+            padding: 10px 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--page);
+            color: var(--text);
+            font: inherit;
+        }
+
+        .bmi-result {
+            display: flex;
+            min-height: 220px;
+            flex-direction: column;
+            justify-content: center;
+            padding: 24px;
+            border: 1px solid rgba(168, 240, 90, 0.24);
+            border-radius: 18px;
+            background: rgba(168, 240, 90, 0.07);
+        }
+
+        .bmi-result-label {
+            margin-bottom: 4px;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .bmi-result output {
+            color: var(--accent);
+            font-size: clamp(2.5rem, 6vw, 3.8rem);
+            font-weight: 800;
+            letter-spacing: -0.06em;
+            line-height: 1.15;
+        }
+
+        .bmi-result p:last-child {
+            margin: 12px 0 0;
+            color: var(--muted);
+        }
+
+        .bmi-note {
+            margin: 16px 0 0;
+            color: var(--muted);
+            font-size: 0.86rem;
+        }
+
+        .callout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            padding: clamp(24px, 5vw, 42px);
+            border: 1px solid rgba(168, 240, 90, 0.24);
+            border-radius: 24px;
+            background: linear-gradient(115deg, rgba(168, 240, 90, 0.1), var(--surface));
+        }
+
+        .callout h2 {
+            margin-bottom: 8px;
+            font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+            letter-spacing: -0.045em;
+        }
+
+        .callout p {
+            margin-bottom: 0;
+            color: var(--muted);
+        }
+
+        .site-footer {
+            padding: 24px 5%;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.86rem;
+            text-align: center;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 760px) {
+            .site-header {
+                position: static;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .navigation {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                min-height: unset;
+                grid-template-columns: 1fr;
+                padding-block: 58px 24px;
+            }
+
+            .hero-image {
+                min-height: 300px;
+            }
+
+            .workout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workout-card {
+                min-height: 220px;
+            }
+
+            .bmi-card {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading,
+            .callout {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="../welcome.html" aria-label="HealthFit home"><i class="fa-solid fa-heart-pulse" id="h"></i> health<span>fit</span></a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="../welcome.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a>
+            <a href="../Health/health.html"><i class="fa-solid fa-heart" aria-hidden="true"></i>Health</a>
+            <a href="#workouts" aria-current="page"><i class="fa-solid fa-person-running" aria-hidden="true"></i>Fitness</a>
+            <a href="../welcome.html#about"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>About</a>
+        </nav>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+            <i class="fa-solid fa-sun" aria-hidden="true"></i>
+            <span>Light mode</span>
+        </button>
+    </header>
+
+    <main>
+        <section class="hero wrap" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">Move at your pace</p>
+                <h1 id="hero-title">Build strength.<br><span>Feel good.</span></h1>
+                <p>Find a workout that fits your day, start with the basics, and build a routine you can keep coming back to.</p>
+                <a class="button" href="#workouts">Explore workouts</a>
+            </div>
+            <div class="hero-image" role="img" aria-label="Fitness training">
+                <div class="image-note">
+                    <strong>Your progress, your pace</strong>
+                    <span>Small steps add up to lasting habits.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section wrap" id="workouts" aria-labelledby="workouts-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Choose your focus</p>
+                    <h2 id="workouts-title">Find your next workout</h2>
+                </div>
+                <p>Pick a starting point and adjust the effort to suit your experience and energy today.</p>
+            </div>
+
+            <div class="workout-grid">
+                <article class="workout-card">
+                    <span class="card-label">No equipment</span>
+                    <h3>Bodyweight basics</h3>
+                    <p>A simple full-body session to practice foundational movements.</p>
+                    <details>
+                        <summary>See a sample session</summary>
+                        <p>Try 2–3 comfortable rounds of chair squats, wall push-ups, glute bridges, and a short rest between movements.</p>
+                    </details>
+                </article>
+                <article class="workout-card">
+                    <span class="card-label">Get moving</span>
+                    <h3>Cardio &amp; endurance</h3>
+                    <p>Build a steady rhythm with low-impact movement and easy intervals.</p>
+                    <details>
+                        <summary>See a sample session</summary>
+                        <p>Start with a 5-minute easy warm-up, alternate brisk walking with relaxed walking, then cool down gently.</p>
+                    </details>
+                </article>
+                <article class="workout-card">
+                    <span class="card-label">Slow it down</span>
+                    <h3>Mobility &amp; stretch</h3>
+                    <p>Make room for comfortable movement, balance, and recovery.</p>
+                    <details>
+                        <summary>See a sample session</summary>
+                        <p>Move gently through shoulder rolls, cat-cow, hip hinges, and calf stretches. Stop if anything feels painful.</p>
+                    </details>
+                </article>
+            </div>
+        </section>
+
+        <section class="section wrap" aria-labelledby="bmi-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">A quick health reference</p>
+                    <h2 id="bmi-title">BMI calculator</h2>
+                </div>
+                <p>Enter your height and weight to calculate your body mass index.</p>
+            </div>
+            <div class="bmi-card">
+                <form class="bmi-form" id="bmi-form">
+                    <label for="height">Height (cm)
+                        <input id="height" name="height" type="number" min="50" max="275" step="0.1" inputmode="decimal" required>
+                    </label>
+                    <label for="weight">Weight (kg)
+                        <input id="weight" name="weight" type="number" min="10" max="500" step="0.1" inputmode="decimal" required>
+                    </label>
+                    <button class="button" type="submit">Calculate BMI</button>
+                </form>
+                <div class="bmi-result" aria-live="polite" aria-atomic="true">
+                    <span class="bmi-result-label">Your BMI</span>
+                    <output id="bmi-value" for="height weight">—</output>
+                    <p id="bmi-category">Enter your measurements to see your result.</p>
+                </div>
+            </div>
+            <p class="bmi-note">BMI is a general screening measure for adults, not a diagnosis. It does not account for individual differences such as muscle mass; speak with a healthcare professional for personal advice.</p>
+        </section>
+
+        <section class="section wrap" aria-labelledby="health-link-title">
+            <div class="callout">
+                <div>
+                    <p class="eyebrow">Whole-body wellbeing</p>
+                    <h2 id="health-link-title">Pair movement with healthy habits</h2>
+                    <p>Explore practical health information and everyday wellness tips.</p>
+                </div>
+                <a class="button" href="../Health/health.html">Visit the health page</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>HealthFit · Start gently, stay consistent, and choose movement that feels right for you.</p>
+    </footer>
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+        const savedTheme = localStorage.getItem("health-theme");
+
+        function applyTheme(theme) {
+            const isLight = theme === "light";
+            document.body.classList.toggle("light-theme", isLight);
+            themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+            themeToggle.setAttribute("title", isLight ? "Switch to dark mode" : "Switch to light mode");
+            themeToggle.innerHTML = isLight
+                ? '<i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark mode</span>'
+                : '<i class="fa-solid fa-sun" aria-hidden="true"></i><span>Light mode</span>';
+        }
+
+        applyTheme(savedTheme || "dark");
+
+        window.addEventListener("storage", (event) => {
+            if (event.key === "health-theme") {
+                applyTheme(event.newValue || "dark");
+            }
+        });
+
+        themeToggle.addEventListener("click", () => {
+            const nextTheme = document.body.classList.contains("light-theme") ? "dark" : "light";
+            applyTheme(nextTheme);
+            localStorage.setItem("health-theme", nextTheme);
+        });
+
+        const bmiForm = document.getElementById("bmi-form");
+        const bmiValue = document.getElementById("bmi-value");
+        const bmiCategory = document.getElementById("bmi-category");
+
+        bmiForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            if (!bmiForm.reportValidity()) {
+                return;
+            }
+
+            const heightInMeters = Number(bmiForm.elements.height.value) / 100;
+            const weightInKilograms = Number(bmiForm.elements.weight.value);
+            const bmi = weightInKilograms / (heightInMeters * heightInMeters);
+            let category;
+
+            if (bmi < 18.5) {
+                category = "Underweight";
+            } else if (bmi < 25) {
+                category = "Healthy weight";
+            } else if (bmi < 30) {
+                category = "Overweight";
+            } else {
+                category = "Obesity";
+            }
+
+            bmiValue.value = bmi.toFixed(1);
+            bmiCategory.textContent = category;
+        });
+    </script>
+</body>
+</html>
