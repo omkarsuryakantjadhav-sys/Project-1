@@ -2,7 +2,6 @@
 session_start();
 require_once 'dp.php';
 
-// REGISTER
 if (isset($_POST['register'])) {
 
     $name = trim($_POST['name']);
