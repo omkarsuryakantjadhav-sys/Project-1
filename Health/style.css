@@ -89,7 +89,8 @@ body.light-theme {
 }
 
 .navbar nav a:hover,
-.navbar nav a:focus-visible {
+.navbar nav a:focus-visible,
+.navbar nav a[aria-current="page"]{
     color: var(--accent);
 }
 

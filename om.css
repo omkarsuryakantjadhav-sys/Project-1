@@ -89,7 +89,8 @@ body.light-theme {
 }
 
 .navbar nav a:hover,
-.navbar nav a:focus-visible {
+.navbar nav a:focus-visible,
+.navbar nav a[aria-current="page"] {
     color: var(--accent);
 }
 
@@ -97,7 +98,9 @@ body.light-theme {
 .theme-toggle i {
     margin: 0;
 }
-
+#home:visited{
+    color:var(--accent);
+}
 .theme-toggle {
     display: inline-flex;
     min-height: 44px;
