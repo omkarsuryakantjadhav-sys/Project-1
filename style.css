@@ -1,10 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap");
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
 }
 
 body {
@@ -46,7 +46,7 @@ body {
     margin: 15px 0 10px;
 }
 .container.btn{
-    background-color: #512da8;
+    background-color: #0077B6;
     color: #fff;
     font-size: 12px;
     padding: 10px 45px;
@@ -60,12 +60,12 @@ body {
 }
 
 .container button {
-    background-color: #512da8;
+    background-color: #0077B6;
     color: #fff;
     font-size: 12px;
-    padding: 10px 45px;
+    padding: 10px 35px;
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: 40px;
     font-weight: 600;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -94,7 +94,7 @@ body {
     margin: 8px 0;
     padding: 10px 15px;
     font-size: 13px;
-    border-radius: 8px;
+    border-radius: 80px;
     width: 100%;
     outline: none;
 }
@@ -148,7 +148,7 @@ body {
 .social-icons a,
 .social-icons .disabled {
     border: 1px solid #ccc;
-    border-radius: 20%;
+    border-radius: 40%;
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -170,18 +170,18 @@ body {
     height: 100%;
     overflow: hidden;
     transition: all 0.6s ease-in-out;
-    border-radius: 150px 0 0 100px;
+    border-radius: 60px 0 0 80px;
     z-index: 1000;
 }
 
 .container.active .toggle-container {
     transform: translateX(-100%);
-    border-radius: 0 150px 100px 0;
+    border-radius: 0 60px 80px 0;
 }
 
 .toggle {
-    background-color: #512da8;
-    background: linear-gradient(to right, #5c6bc0, #512da8);
+    background-color: #ffffff;
+    background: linear-gradient(to right, #0077B6, #5c6bc0);
     color: #fff;
     left: 0;
     width: 200%;
