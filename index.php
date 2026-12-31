@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Login Page</title>
+    <title>Login Page</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -15,11 +16,11 @@
                 <h1>Sign In</h1>
                 <div class="social-icons">
                     <span class="icon disabled" title="Instagram sign-in is not available yet" aria-label="Instagram sign-in is not available yet" aria-disabled="true"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
-                    <a href="social-login.php?provider=facebook" class="icon" aria-label="Continue with Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-                    <a href="social-login.php?provider=google" class="icon" aria-label="Continue with Google"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
-                    <a href="social-login.php?provider=linkedin" class="icon" aria-label="Continue with LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://www.facebook.com/login" class="icon" aria-label="Continue with Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
+                    <a href="https://www.google.com" class="icon" aria-label="Continue with Google"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
+                    <a href="https://in.linkedin.com/" class="icon" aria-label="Continue with LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
                 </div>
-                <span>or use your email password</span>
+                <span>or use your email & password</span>
                 <input type="email" name="email" placeholder="Email" required>
                 <input type="password" name="password" placeholder="Password" required>
                 <a href="#">Forget Your Password?</a>
@@ -33,9 +34,9 @@
                 <h1>Create Account</h1>
                 <div class="social-icons">
                     <span class="icon disabled" title="Instagram sign-in is not available yet" aria-label="Instagram sign-in is not available yet" aria-disabled="true"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
-                    <a href="social-login.php?provider=facebook" class="icon" aria-label="Continue with Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-                    <a href="social-login.php?provider=google" class="icon" aria-label="Continue with Google"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
-                    <a href="social-login.php?provider=linkedin" class="icon" aria-label="Continue with LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://www.facebook.com/login" class="icon" aria-label="Continue with Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
+                    <a href="https://www.google.com" class="icon" aria-label="Continue with Google"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
+                    <a href="https://in.linkedin.com/" class="icon" aria-label="Continue with LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
                 </div>
                 <span>or use your email for registration</span>
                 <input type="text" name="name" placeholder="Name" required>
@@ -50,12 +51,12 @@
             <div class="toggle">
                 <div class="toggle-panel toggle-left">
                     <h1>Welcome Back!</h1>
-                    <p>Enter your personal details to use all of site features</p>
+                    <p>Enter your personal details to use all features</p>
                     <button class="hidden" id="signIn">Sign In</button>
                 </div>
                 <div class="toggle-panel toggle-right">
                     <h1>Hello, Friend!</h1>
-                    <p>Register with your personal details to use all of site features</p>
+                    <p>Register with your personal details to use all features</p>
                     <button class="hidden" id="signUp">Sign Up</button>
                 </div>
             </div>

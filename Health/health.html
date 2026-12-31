@@ -4,19 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101714">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <title>heath and fittness</title>
+    <title>Health | HealthFit</title>
+    <link rel="icon" type="image/svg+xml" href="/HealthFit Project/image/heart-pulse-solid-full.svg">
 </head>
 <body>
     <header class="navbar">
         <div class="logo">
             <i class="fa-solid fa-heart-pulse"></i>
-            healthfit
+            HealthFit
         </div>
         <nav>
             <a href="../welcome.html"><i class="fa-solid fa-house"></i>Home</a>
-            <a href="./health.html"><i class="fa-solid fa-heart"></i>Health</a>
+            <a href="./health.html" aria-current="page"><i class="fa-solid fa-heart"></i>Health</a>
             <a href="../fitness/fitness.html"><i class="fa-solid fa-person-running"></i>Fitness</a>
             <a href="../welcome.html#about""><i class="fa-solid fa-circle-info"></i>About</a>
         </nav>
@@ -27,97 +29,104 @@
     </header>
     <main class="main-container" id="home">
         <section class="hero">
-            <h1>health is<br>
-            <span>wealth</span></h1>
-            <h2>live Healthy,stay fit</h2>
-        <div class="tabs">
-            <button type="button" id="underBtn" data-panel="underPanel"><b>Underweight</b></button>
-            <button type="button" id="healthyBtn" data-panel="healthyPanel"><b>Healthy weight</b></button>
-            <button type="button" id="overBtn" data-panel="overPanel"><b>
-            Overweight</b>
-        </button>
-        <button type="button" id="obeseBtn" data-panel="obesePanel"><b>
-            Obesity</b>
-        </button>
-        </div>
+            <h1>Health is<br>
+                <span>Wealth <i class="fa-solid fa-heart"></i></span>
+            </h1>
+            <h2>Empower your well-being today for a healthier, happier tomorrow.</h2>
+            <div class="tabs">
+                <button type="button" id="underBtn" data-panel="underPanel"><b>Underweight</b></button>
+                <button type="button" id="healthyBtn" data-panel="healthyPanel"><b>Healthy weight</b></button>
+                <button type="button" id="overBtn" data-panel="overPanel"><b>Overweight</b></button>
+                <button type="button" id="obeseBtn" data-panel="obesePanel"><b>Obesity</b></button>
+            </div>
+            <div class="tabs-hint"><i class="fa-solid fa-arrow-pointer"></i>
+                <br>
+                Hover & click on the buttons to see their info.</div>
+            <div id="underPanel" class="panel" hidden>
+                <h2>Underweighted Person's</h2>
+                <p>Adult BMI range is between below 18.5</p>
+                <h2>Health Considerations</h2>
+                <ul>
+                    <li>Nutritional deficiencies</li>
+                    <li>Low energy</li>
+                    <li>Bone health concerns</li>
+                </ul>
+                <h2>Nutrients</h2>
+                <dl>
+                    <dt><b>1. Proteins</b></dt>
+                    <dd>Eggs,Chicken,Fish,Paneer,tofu,beans,milk,yogurt,etc.</dd>
+                    <dt><b>2. Carbohydrates</b></dt>
+                    <dd>Rice,Roti,Quinoa,whole-grains,bread and potatoes</dd>
+                    <dt><b>3. Healthy Fat</b></dt>
+                    <dd>Almonds,walnuts,Peanuts,Flax or Chia seeds,Avocados.</dd>
+                </dl>
+            </div>
+            <div id="healthyPanel" class="panel" hidden>
+                <h2>Healthy weighted Person's</h2>
+                <p>Adult BMI range is between 18.5 to 24.9</p>
+                <h2>Important points</h2>
+                <ol>
+                    <li>Maintain balanced nutrition</li>
+                    <li>Get adequate sleep</li>
+                    <li>Stay physically active</li>
+                </ol>
+                <h2>Healthy Habits</h2>
+                <ol>
+                    <li>Eat a variety of foods</li>
+                    <li> Drink enough water</li>
+                    <li>Have regular health checkups</li>
+                </ol>
+                <h2>Nutrients</h2>
+                <ul>
+                    <li>Vegetables</li>
+                    <li>Whole grains</li>
+                    <li>Hydrate yourself</li>
+                </ul>
+            </div>
+            <div id="overPanel" class="panel" hidden>
+                <h2>Overweighted Person's</h2>
+                <p>Adult BMI range is between 25 to 29.9</p>
+                <h2>Health considerations</h2>
+                <ul>
+                    <li>Blood Pressure concerns</li>
+                    <li>Type 2 Diabetes risk</li>
+                    <li>Cholesterol concerns</li>
+                    <li>Possible joint strain</li>
+                </ul>
+                <h2>Healthy habits</h2>
+                <ul>
+                    <li>Eat balanced meals</li>
+                    <li>Stay physically active</li>
+                    <li>Maintain regular sleep</li>
+                    <li>Consult a healthcare professional</li>
+                </ul>
+            </div>
+            <div id="obesePanel" class="panel" hidden>
+                <h2>Person with Obesity has</h2>
+                <p>Adult BMI range between 30 and above</p>
+                <h2>Health considerations</h2>
+                <ul>
+                    <li>Type 2 diabetes</li>
+                    <li>Heart disease</li>
+                    <li>High blood pressure</li>
+                    <li>Sleep-related health concerns</li>
+                </ul>
+                <h2>What helps</h2>
+                <ul>
+                    <li>Consult a healthcare professional</li>
+                    <li>Follow balanced nutrition</li>
+                    <li>Build sustainable activity habits</li>
+                    <li>Get regular health checkups</li>
+                </ul>
+            </div>
         </section>
-        <div id="underPanel" class="panel" hidden>
-            <h2>underweight</h2><br>
-            <p>Adult BMI range: below 18.5</p><br>
-            <h3>health considerations</h3>
-            <ul>
-                <li>Nutritional deficiencies</li>
-                <li>Low energy</li>
-                <li>bone health concerns</li>
-            </ul><br>
-            <h3>Nutrient</h3><br>
-            <dl>
-                <dt><b>1. Proteins</b></dt>
-                <dd>Eggs,Chicken,fish,paneer,tofu,beans,milk,yogurt,ETC</dd>
-                <dt><b>2. Carbohydrates</b></dt>
-                <dd>rice,roti,Quinoa,whole-grains,bread and potatoes</dd>
-                <dt><b>3. Healthy Fat</b></dt>
-                <dd>Alomonds,walnuts,peanuts,flax or chia seeds,avocados</dd>
-            </dl>
-        </div>
-        <div id="healthyPanel" class="panel" hidden>
-            <h2>Healthy weight</h2><br>
-            <p>Adult BMI range: 18.5 to 24.9</p><br>
-            <h3>Important points</h3>
-            <ol>
-                <li>Maintain balanced nutrition</li>
-                <li>Get adequate sleep</li>
-                <li>stay physically active</li>
-            </ol><br>
-            <h3>healthy habits</h3>
-            <ol>
-                <li>Eat a variety of foods</li>
-                <li> Drink enough water</li>
-                <li>Have regular health checkups</li>
-            </ol><br>
-            <h3>Nutrient</h3>
-            <ul>
-                <li>vegetables</li>
-                <li>whole grains</li>
-                <li>Hydrate yourself</li>
-            </ul>
-        </div>
-        <div id="overPanel" class="panel" hidden>
-            <h2>Overweight</h2><br>
-            <p>Adult BMI range: 25 to 29.9</p><br>
-            <h3>Health considerations</h3>
-            <ul>
-                <li>Blood pressure concerns</li>
-                <li>Type 2 diabetes risk</li>
-                <li>Cholesterol concerns</li>
-                <li>Possible joint strain</li>
-            </ul><br>
-            <h3>Healthy habits</h3>
-            <ul>
-                <li>Eat balanced meals</li>
-                <li>Stay physically active</li>
-                <li>Maintain regular sleep</li>
-                <li>Consult a healthcare professional</li>
-            </ul>
-        </div>
-        <div id="obesePanel" class="panel" hidden>
-            <h2>Obesity</h2><br>
-            <p>Adult BMI range: 30 and above</p><br>
-            <h3>Health considerations</h3>
-            <ul>
-                <li>Type 2 diabetes</li>
-                <li>Heart disease</li>
-                <li>High blood pressure</li>
-                <li>Sleep-related health concerns</li>
-            </ul><br>
-            <h3>What helps</h3>
-            <ul>
-                <li>Consult a healthcare professional</li>
-                <li>Follow balanced nutrition</li>
-                <li>Build sustainable activity habits</li>
-                <li>Get regular health checkups</li>
-            </ul>
-        </div>
+        <figure class="health-photo">
+            <img src="../image/health.jpg" alt="A doctor checks a patient's blood pressure.">
+            <figcaption class="health-photo-caption">
+                <strong>Make time for your health</strong>
+                <span>Regular checkups are a chance to ask questions and talk through any concerns.</span>
+            </figcaption>
+        </figure>
     <script>
         const themeToggle = document.getElementById("themeToggle");
         const savedTheme = localStorage.getItem("health-theme");

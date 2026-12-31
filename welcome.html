@@ -4,21 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101714">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="om.css">
-    <title>health and fittness</title>
+    <title>Home | HealthFit</title>
+    <link rel="icon" type="image/svg+xml" href="/HealthFit Project/image/heart-pulse-solid-full.svg">
 </head>
 <body>
     <header class="navbar">
         <div class="logo">
             <i class="fa-solid fa-heart-pulse"></i>
-            healthfit
+            HealthFit
         </div>
         <nav>
-            <a onclick="window.location.href='../mini/welcome.html'"><i class="fa-solid fa-house"></i>Home</a>
-            <a onclick="window.location.href='../mini/Health/health.html'"><i class="fa-solid fa-heart"></i>Health</a>
+            <a href="welcome.html" aria-current="page"><i class="fa-solid fa-house"></i>Home</a>
+            <a href="Health/health.html"><i class="fa-solid fa-heart"></i>Health</a>
             <a href="fitness/fitness.html"><i class="fa-solid fa-person-running"></i>Fitness</a>
-            <a href="#about"><i class="fa-solid fa-circle-info"></i>About</a>
+            <a href="#about"  ><i class="fa-solid fa-circle-info"></i>About</a>
         </nav>
         <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
             <i class="fa-solid fa-sun" aria-hidden="true"></i>
@@ -27,46 +29,74 @@
     </header>
     <main class="main-container" id="home">
         <section class="hero">
-            <h1>health&<br>
-            <span>fitness</span></h1>
-            <h2>live Healthly,stay fit</h2>
+            <h1>Health &<br>
+            <span>Fitness <i class="fa-solid fa-dumbbell"></i></span></h1>
+            <h2>Live Healthly & Stay Fit.</h2>
             <p>
-                take care of your body and mind.track your health,improve your fitness and build healthy habits with Healthfit
+                Take Care of your body and mind,Track your health,
+                <br>
+                Improve your fitness and
+                <br>
+                Build healthy habits with <b>HealthFit <i class="fa-solid fa-heart-pulse"></i></b>
             </p>
             <div class="hero-button">
-                <a href="#health" class="btn explore">Explore</a>
+                <a href="/HealthFit Project/Health/health.html" class="btn explore">Explore</a>
                 <a href="#about" class="btn contact">Contact</a>
             </div>
         </section>
         <section class="grid-container">
-            <div class="box box-1">
-                <i class="fa-solid fa-heart-pulse"></i>
+            <a class="box box-1" href="/HealthFit Project/Health/health.html" style="text-decoration: none;">
+                               <i class="fa-solid fa-heart-circle-plus"></i>
                 <h2>Health care</h2>
-                <p>monitor your health and stay active</p>
-            </div>
-            <div class="box box-2">
-                <i class="fa-solid fa-dumbbell"></i>
+                <p>Monitor your health and stay active</p>
+            </a>
+            <!-- <div class="box box-1">
+                <i class="fa-solid fa-heart-circle-plus"></i>
+                <h2>Health care</h2>
+                <p>Monitor your health and stay active</p>
+            </div> -->
+            <a class="box box-2" href="/HealthFit Project/fitness/fitness.html" style="text-decoration: none;">
+                <i class="fa-solid fa-fire-flame-curved"></i>
                 <h2>Fitness</h2>
                 <p>Build your daily workout routine.</p>
-            </div>
-            <div class="box box-3">
-                <i class="fa-solid fa-person-walking"></i>
+           </a>
+            <!-- <div class="box box-2">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+                <h2>Fitness</h2>
+                <p>Build your daily workout routine.</p>
+            </div> -->
+            <a class="box box-3" href="fitness/fitness.html#workouts-title" style="text-decoration: none;">
+                <i class="fa-solid fa-person-running"></i>
                 <h2>Daily Activity</h2>
-                <p>stay moving every day</p>
-            </div>
-            <div class="box box-4">
-                <i class="fa-solid fa-calculator"></i>
+                <p>Stay moving every day</p>
+            </a>
+            <!-- <div class="box box-3">
+                <i class="fa-solid fa-person-running"></i>
+                <h2>Daily Activity</h2>
+                <p>Stay moving every day</p>
+            </div> -->
+            <a class="box box-4" href="fitness/fitness.html#bmi-title" style="text-decoration: none;">
+                <i class="fa-solid fa-weight-scale" aria-hidden="true"></i>
                 <h2>BMI Calculator</h2>
-            </div>
-            <div class="box box-5">
-                <i class="fa-solid fa-apple-whole"></i>
+           </a>
+            <!-- <div class="box box-4">
+                <i class="fa-solid fa-weight-scale"></i>
+                <h2>BMI Calculator</h2>
+            </div> -->
+            <a class="box box-5" href="/HealthFit Project/Health/health.html" style="text-decoration: none;">
+                <i class="fa-solid fa-carrot"></i></i>
                 <h2>Healthy Diet</h2>
                 <p>Eat healthy and live better</p>
-            </div>
+            </a>
+            <!-- <div class="box box-5">
+                <i class="fa-solid fa-carrot"></i></i>
+                <h2>Healthy Diet</h2>
+                <p>Eat healthy and live better</p>
+            </div> -->
         </section>
     </main>
     <footer id="about">
-        <p>@ 2026 HealthFit | Health & Fitness Management</p>
+        <p>© 2026 HealthFit | All rights reserved.</p>
     </footer>
     <script>
         const themeToggle = document.getElementById("themeToggle");
