@@ -73,9 +73,9 @@
             padding: 14px max(5vw, calc((100vw - 1200px) / 2));
             border-bottom: 1px solid var(--line);
             background: var(--header-bg);
--webkit-backdrop-filter: blur(20px) saturate(140%);
-backdrop-filter: blur(20px) saturate(140%);
-box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            backdrop-filter: blur(20px) saturate(140%);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
         }
 
         .brand {
@@ -381,6 +381,7 @@ box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
         .bmi-result output {
             color: var(--accent);
             font-size: clamp(2.5rem, 6vw, 3.8rem);
+            font-variant-numeric: tabular-nums;
             font-weight: 800;
             letter-spacing: -0.06em;
             line-height: 1.15;
@@ -486,7 +487,7 @@ box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
 </head>
 <body>
     <header class="site-header">
-        <a class="brand" href="../welcome.html" aria-label="HealthFit home"><i class="fa-solid fa-heart-pulse" id="h"></i> health<span>fit</span></a>
+        <a class="brand" href="../welcome.html" aria-label="HealthFit home"><i class="fa-solid fa-heart-pulse" id="h"></i> HealthFit</a>
         <nav class="navigation" aria-label="Main navigation">
             <a href="../welcome.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a>
             <a href="../Health/health.html"><i class="fa-solid fa-heart" aria-hidden="true"></i>Health</a>
@@ -626,8 +627,35 @@ box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
         });
 
         const bmiForm = document.getElementById("bmi-form");
+        const bmiResult = document.querySelector(".bmi-result");
         const bmiValue = document.getElementById("bmi-value");
         const bmiCategory = document.getElementById("bmi-category");
+        let bmiFrame;
+
+        function animateBmi(bmi, category) {
+            cancelAnimationFrame(bmiFrame);
+            const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 600 : 1000;
+            const start = performance.now();
+
+            bmiResult.setAttribute("aria-busy", "true");
+            bmiValue.value = "0.0";
+            bmiCategory.textContent = "Calculating…";
+
+            function update(now) {
+                const progress = Math.min(1, Math.max(0, (now - start) / duration));
+                const eased = 1 - (1 - progress) ** 2;
+                bmiValue.value = (bmi * eased).toFixed(1);
+
+                if (progress < 1) {
+                    bmiFrame = requestAnimationFrame(update);
+                } else {
+                    bmiCategory.textContent = category;
+                    bmiResult.setAttribute("aria-busy", "false");
+                }
+            }
+
+            bmiFrame = requestAnimationFrame(update);
+        }
 
         bmiForm.addEventListener("submit", (event) => {
             event.preventDefault();
@@ -651,8 +679,7 @@ box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
                 category = "Obesity";
             }
 
-            bmiValue.value = bmi.toFixed(1);
-            bmiCategory.textContent = category;
+            animateBmi(bmi, category);
         });
     </script>
 </body>

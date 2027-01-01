@@ -92,7 +92,8 @@ body.light-theme {
 }
 
 .navbar nav a:hover,
-.navbar nav a:focus-visible {
+.navbar nav a:focus-visible,
+.navbar nav a[aria-current="page"] {
     color: var(--accent);
 }
 
@@ -211,6 +212,7 @@ button {
     flex-wrap: nowrap;
     gap: 10px;
     margin-top: 24px;
+    scroll-margin-top: 96px;
 }
 
 .tabs-hint {
@@ -221,31 +223,50 @@ button {
     line-height: 1.5;
 }
 
-.tabs button{
+.tabs button {
+    --hover-lift: 6px;
+    position: relative;
     padding: 8px 10px;
-    border: 2.2px solid var(--line);
+    border: 2.2px solid var(--category-color, var(--line));
     border-radius: 999px;
     background: var(--surface);
     color: var(--muted);
     font-size: 0.88rem;
-    transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
-}
-#underBtn{
-    border-color: #0077B6;
-}
-#healthyBtn{
-    border-color:#12e277;
-}
-#overBtn{
-    border-color: #ecd60d
-}
-#obeseBtn {
-    border-color:#de3c14 ;
+    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 240ms ease, background-color 220ms ease,
+                color 180ms ease, border-color 220ms ease;
 }
 
-.tabs button:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+#underBtn {
+    --category-color: #0077B6;
+}
+#healthyBtn {
+    --category-color: #12e277;
+}
+#overBtn {
+    --category-color: #ecd60d;
+}
+#obeseBtn {
+    --category-color: #de3c14;
+}
+
+@media (hover: hover) {
+    .tabs button:hover {
+        transform: translateY(calc(-1 * var(--hover-lift)));
+        box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--category-color) 38%, transparent);
+        background-color: color-mix(in srgb, var(--category-color) 15%, var(--surface));
+        color: var(--text);
+    }
+
+    /* Keep the original bottom edge under the pointer as the button rises. */
+    .tabs button:hover::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: -2px;
+        right: -2px;
+        height: calc(var(--hover-lift) + 2px);
+    }
 }
 
 #underBtn.active{
@@ -270,6 +291,7 @@ button {
 }
 
 .panel {
+    --reveal-distance: 24px;
     align-self: stretch;
     height: fit-content;
     box-sizing: border-box;
@@ -286,7 +308,7 @@ button {
     color: var(--text);
     font-size: 1rem;
     line-height: 1.7;
-    animation: panelReveal 450ms ease-out;
+    animation: panelReveal 600ms cubic-bezier(0.22, 0.75, 0.25, 1) both;
 }
 
 .panel h2,
@@ -337,11 +359,11 @@ button {
 @keyframes panelReveal {
     from {
         opacity: 0;
-        transform: translateY(18px) scale(0.98);
+        transform: translateY(var(--reveal-distance));
     }
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: none;
     }
 }
 @media (max-width: 700px) {
@@ -370,12 +392,17 @@ button {
 
     .panel {
         max-width: none;
-        margin-top: 0;
+        margin-top: 44px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .tabs button {
+        --hover-lift: 4px;
+    }
+
     .panel {
-        animation: none;
+        --reveal-distance: 8px;
+        animation-duration: 420ms;
     }
 }

@@ -155,23 +155,36 @@
             localStorage.setItem("health-theme", nextTheme);
         });
 
-        const categoryButtons = document.querySelectorAll(".tabs button");
+        const tabs = document.querySelector(".tabs");
+        const categoryButtons = tabs.querySelectorAll("button");
         const panels = document.querySelectorAll(".panel");
 
         categoryButtons.forEach((button) => {
             button.addEventListener("click", () => {
-                panels.forEach((panel) => {
-                    panel.hidden = true;
+                const panel = document.getElementById(button.dataset.panel);
+                panels.forEach((item) => {
+                    item.hidden = item !== panel;
                 });
                 categoryButtons.forEach((item) => {
                     item.classList.remove("active");
                     item.setAttribute("aria-expanded", "false");
                 });
 
-                const panel = document.getElementById(button.dataset.panel);
-                panel.hidden = false;
                 button.classList.add("active");
                 button.setAttribute("aria-expanded", "true");
+
+                const reveal = panel.getAnimations().find(animation => animation.animationName === "panelReveal");
+                if (reveal) {
+                    reveal.currentTime = 0;
+                    reveal.play();
+                }
+
+                if (panel.querySelector("h2").getBoundingClientRect().bottom > window.innerHeight) {
+                    tabs.scrollIntoView({
+                        block: "start",
+                        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+                    });
+                }
             });
         });
     </script>

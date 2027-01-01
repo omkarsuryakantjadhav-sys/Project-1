@@ -13,13 +13,21 @@
     --muted: #a7b3ab;
     --accent: #a8f05a;
     --line: rgba(243, 246, 243, 0.12);
-    --header-bg: rgba(16, 23, 20, 0.94);
+    --header-bg: rgba(16, 23, 20, 0.72);
     --toggle-bg: #a8f05a;
     --toggle-text: #101714;
 }
 
 html {
     scroll-behavior: smooth;
+}
+
+html.backdrop-view {
+    overflow: hidden;
+}
+
+.backdrop-view .theme-toggle {
+    visibility: hidden;
 }
 
 body {
@@ -40,7 +48,7 @@ body.light-theme {
     --muted: #60736e;
     --accent: #0077B6;
     --line: rgba(24, 52, 58, 0.15);
-    --header-bg: rgba(255, 255, 255, 0.94);
+    --header-bg: rgba(255, 255, 255, 0.72);
     --toggle-bg: #0077B6;
     --toggle-text: #ffffff;
 }
@@ -57,7 +65,9 @@ body.light-theme {
     padding: 14px max(5vw, calc((100vw - 1200px) / 2));
     border-bottom: 1px solid var(--line);
     background: var(--header-bg);
-    backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(20px) saturate(140%);
+backdrop-filter: blur(20px) saturate(140%);
+box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
 }
 
 .logo {
@@ -146,15 +156,23 @@ body.light-theme {
     color: var(--accent);
 }
 
-.hero h2 {
+.hero h2,
+#about h2 {
     color: var(--accent);
     font-size: 1.5rem;
+}
+
+.hero h2 {
     margin-bottom: 18px;
 }
 
-.hero p {
+.hero p,
+#about p {
     color: var(--muted);
     line-height: 1.8;
+}
+
+.hero p {
     max-width: 500px;
     margin-bottom: 25px;
 }
@@ -297,6 +315,30 @@ body.light-theme .contact:hover {
 .box-5 {
     grid-area: 3/1/4/3;
     background-image: url(image/dieting.jpg);
+}
+
+#about {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: 1rem;
+    padding-top: clamp(24px, 4vw, 48px);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 90px;
+}
+
+#about h2 {
+    grid-column: 1 / -1;
+}
+
+#about p {
+    max-width: 65ch;
+}
+
+#about a {
+    color: var(--accent);
+    font-weight: 700;
+    text-underline-offset: 0.18em;
 }
 
 footer {

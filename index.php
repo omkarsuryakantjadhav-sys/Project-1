@@ -4,13 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Page</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Login Page</title>
+    <link rel="icon" type="image/svg+xml" href="/HealthFit Project/image/heart-pulse-solid-full.svg">
+
 </head>
 <body>
+    <iframe class="welcome-backdrop" src="welcome.html?backdrop" title="HealthFit welcome page"
+        tabindex="-1" aria-hidden="true" inert></iframe>
     <div class="container">
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch to light mode">
+            <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
         <div class="form-container sign-in">
             <form action="login.php" method="POST">
                 <h1>Sign In</h1>

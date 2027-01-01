@@ -17,8 +17,8 @@
             HealthFit
         </div>
         <nav>
-            <a onclick="window.location.href='../mini/welcome.html'"><i class="fa-solid fa-house"></i>Home</a>
-            <a href="Health/health.html"><i class="fa-solid fa-heart"></i>Health</a>
+            <a href="welcome.html" aria-current="page"><i class="fa-solid fa-house"></i>Home</a>
+            <a href="Health/health.html" ><i class="fa-solid fa-heart"></i>Health</a>
             <a href="fitness/fitness.html"><i class="fa-solid fa-person-running"></i>Fitness</a>
             <a href="#about"  ><i class="fa-solid fa-circle-info"></i>About</a>
         </nav>
@@ -94,13 +94,21 @@
                 <p>Eat healthy and live better</p>
             </div> -->
         </section>
+        <section id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About HealthFit <i class="fa-solid fa-heart-pulse"></i></h2>
+            <p>HealthFit brings food and movement into the same conversation. If you're planning
+                your next meal, the <a href="Health/health.html">Health Guide</a> has ideas for
+                everyday ingredients, from beans and paneer for protein to rice and roti for carbohydrates.</p>
+            <p>When you're ready to move, explore the <a href="fitness/fitness.html#workouts-title">workout guide</a>
+                for bodyweight exercises, cardio, and stretches. Pick a routine that fits the time
+                you have today.</p>
+        </section>
     </main>
-    <footer id="about">
+    <footer>
         <p>© 2027 HealthFit | All rights reserved.</p>
     </footer>
     <script>
         const themeToggle = document.getElementById("themeToggle");
-        const savedTheme = localStorage.getItem("health-theme");
 
         function applyTheme(theme) {
             const isLight = theme === "light";
@@ -112,19 +120,28 @@
                 : '<i class="fa-solid fa-sun" aria-hidden="true"></i><span>Light mode</span>';
         }
 
-        applyTheme(savedTheme || "dark");
+        if (window !== window.parent && new URLSearchParams(location.search).has("backdrop")) {
+            document.documentElement.classList.add("backdrop-view");
+            window.addEventListener("message", (event) => {
+                if (event.source === window.parent && event.data?.type === "healthfit-theme") {
+                    applyTheme(event.data.theme);
+                }
+            });
+        } else {
+            applyTheme(localStorage.getItem("health-theme") || "dark");
 
-        window.addEventListener("storage", (event) => {
-            if (event.key === "health-theme") {
-                applyTheme(event.newValue || "dark");
-            }
-        });
+            window.addEventListener("storage", (event) => {
+                if (event.key === "health-theme") {
+                    applyTheme(event.newValue || "dark");
+                }
+            });
 
-        themeToggle.addEventListener("click", () => {
-            const nextTheme = document.body.classList.contains("light-theme") ? "dark" : "light";
-            applyTheme(nextTheme);
-            localStorage.setItem("health-theme", nextTheme);
-        });
+            themeToggle.addEventListener("click", () => {
+                const nextTheme = document.body.classList.contains("light-theme") ? "dark" : "light";
+                applyTheme(nextTheme);
+                localStorage.setItem("health-theme", nextTheme);
+            });
+        }
     </script>
 </body>
 </html>
