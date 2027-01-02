@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,7 +22,7 @@
             <form action="login.php" method="POST">
                 <h1>Sign In</h1>
                 <div class="social-icons">
-                    <span class="icon disabled" title="Instagram sign-in is not available yet" aria-label="Instagram sign-in is not available yet" aria-disabled="true"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+                    <a href="https://www.instagram.com/accounts/login/" class="icon" aria-label="Continue with Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
                     <a href="https://www.facebook.com/login" class="icon" aria-label="Continue with Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
                     <a href="https://www.google.com" class="icon" aria-label="Continue with Google"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
                     <a href="https://in.linkedin.com/" class="icon" aria-label="Continue with LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
@@ -70,6 +69,10 @@
             </div>
         </div>
     </div>
+    <button type="button" id="themeToggle" class="theme-toggle"
+        aria-label="Switch to dark mode" title="Switch to dark mode">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+    </button>
     <script src="script.js"></script>
 </body>
 </html>

@@ -109,7 +109,7 @@ body.light-theme {
     font-size: 12px;
     padding: 10px 35px;
     border: 1px solid transparent;
-    border-radius: 40px;
+    border-radius: 50px;
     font-weight: 600;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -218,8 +218,13 @@ body.light-theme {
 
 .social-icons a,
 .social-icons .disabled {
+<<<<<<< HEAD
     border: 1px solid var(--line);
     border-radius: 40%;
+=======
+    border: 1px solid #ccc;
+    border-radius: 50%;
+>>>>>>> cc81c85 (Upadate index,style,and script page)
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -299,3 +304,60 @@ body.light-theme {
 .container.active .toggle-right {
     transform: translateX(200%);
 }
+<<<<<<< HEAD
+=======
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #0077B6;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+.theme-toggle:hover {
+    filter: brightness(1.12);
+}
+.dark-theme-toggle:hover{
+    filter: brightness(1.12);
+}
+body.dark-theme {
+    background: linear-gradient(to right, #202020, #101714);
+}
+
+body.dark-theme .container,
+body.dark-theme .container form {
+    background-color: #19231f;
+    color: #f3f6f3;
+}
+
+body.dark-theme .container a {
+    color: #f3f6f3;
+}
+
+body.dark-theme .container input {
+    background-color: #2c3933;
+    color: #fff;
+}
+body.dark-theme .container button {
+    background-color: #58c004;
+    color: black;
+}
+body.dark-theme .container button.hidden {
+    background-color: transparent;
+    border-color: #fff;
+    color: #fff;
+}
+body.dark-theme .toggle {
+    background:#58c004;
+}
+body.dark-theme .toggle-panel {
+    color: #f3f6f3;
+}
+>>>>>>> cc81c85 (Upadate index,style,and script page)
